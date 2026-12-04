@@ -70,6 +70,19 @@ button {
 @keyframes fall {
   to { transform: translateY(110vh) rotate(360deg); }
 }
+.btn-lagu {
+  position: fixed;
+  bottom: 15px;
+  right: 15px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 50px;
+  font-size: 12px;
+  z-index: 9999;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
 </style>
 </head>
 <body>
@@ -78,9 +91,9 @@ button {
   <img src="IMG-20261204-WA0015.jpg">
   <h1>for my sunshine</h1>
   <div class="note">
-     can i be ur valentine? 
+     can i be ur valentine?
     <br><br>
-     say yes pleasee :( 
+     say yes pleasee :(
   </div>
   <br>
   <button id="yes" onclick="sayYes()">Ya</button>
@@ -93,10 +106,17 @@ button {
   <p>I LOVE U SO FCKING MUCH, PRETTY.</p>
 </div>
 
+<!-- LAGU TARO DI SINI, DI LUAR SCRIPT -->
+<audio id="musik" loop>
+  <source src="Oasis - Wonderwall (Official Video)(MP3_320K).mp3" type="audio/mpeg">
+</audio>
+<button class="btn-lagu" onclick="document.getElementById('musik').play()">▶ Lagu</button>
+
 <script>
 function sayYes() {
   document.getElementById('main').style.display = 'none';
   document.getElementById('result').style.display = 'block';
+  document.getElementById('musik').play();
 }
 function move() {
   var b = document.getElementById('no');
@@ -113,15 +133,10 @@ for(let i=0;i<15;i++){
   f.style.animationDelay = (Math.random()*3) + 's';
   document.body.appendChild(f);
 }
-<audio id="musik" loop autoplay>
-  <source src="Oasis - Wonderwall (Official Video)(MP3_320K).mp3" type="audio/mpeg">
-</audio>
-
-<button onclick="document.getElementById('musik').play()" style="position:fixed;bottom:15px;right:15px;background:#2563eb;color:white;border:none;padding:8px 12px;border-radius:50px;font-size:12px;z-index:999;box-shadow:0 2px 10px rgba(0,0,0,0.3);">▶ Lagu</button>
-
-<script>
-  // Coba autoplay pas masuk
-  document.addEventListener('click', function() {
-    document.getElementById('musik').play();
-  }, { once: true });
+document.addEventListener('click', function() {
+  document.getElementById('musik').play();
+}, { once: true });
 </script>
+
+</body>
+</html>
