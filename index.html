@@ -1,72 +1,64 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Buat Kamu</title>
+<title>For You</title>
 <style>
   body {
-    background: #0a0a0a;
-    color: white;
-    font-family: sans-serif;
-    text-align: center;
+    margin: 0;
+    height: 100vh;
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
-    height: 100vh;
-    margin: 0;
-    padding: 20px;
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow: hidden;
   }
-  img {
-    width: 220px;
-    height: 220px;
-    object-fit: cover;
-    border-radius: 20px;
-    margin-bottom: 20px;
-    border: 2px solid #333;
-  }
-  h1 { font-size: 22px; line-height: 1.4; }
-  .buttons { margin-top: 25px; position: relative; width: 100%; height: 120px; }
+  .card { max-width: 90%; padding: 20px; }
+  h1 { font-size: 28px; line-height: 1.4; }
+  .buttons { margin-top: 30px; position: relative; height: 60px; }
   button {
-    padding: 12px 28px;
-    font-size: 16px;
+    padding: 15px 30px;
+    font-size: 18px;
     border: none;
-    border-radius: 12px;
+    border-radius: 50px;
     cursor: pointer;
     font-weight: bold;
   }
-  #yesBtn { background: #fff; color: #000; }
-  #noBtn { background: #333; color: #fff; position: absolute; left: 55%; }
+  #yesBtn { background: #ff4d6d; color: white; }
+  #noBtn { background: #333; color: white; position: absolute; left: 55%; }
+  #result { display: none; }
+  #result h1 { font-size: 32px; }
 </style>
 </head>
 <body>
+  <div class="card" id="main">
+    <h1>Can I be your valentine?</h1>
+    <div class="buttons">
+      <button id="yesBtn" onclick="sayYes()">YES 🤍</button>
+      <button id="noBtn" onmouseover="moveNo()" onclick="moveNo()">NO</button>
+    </div>
+    <p style="opacity:0.6; font-size:13px; margin-top:20px;">Pilih YES ya...</p>
+  </div>
 
-<img src="https://picsum.photos/300" alt="foto">
-<h1 id="question">[TULIS PERTANYAAN KAMU DI SINI]</h1>
-<p>[Tulis penjelasan singkat kamu di sini]</p>
-
-<div class="buttons">
-  <button id="yesBtn" onclick="yesClicked()">IYA</button>
-  <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">TIDAK</button>
-</div>
+  <div class="card" id="result">
+    <h1>HE SAYS YES.<br>Thank u baby, I'm so happy 🤍</h1>
+  </div>
 
 <script>
-  function moveButton() {
-    const btn = document.getElementById('noBtn');
-    const x = Math.random() * 70;
-    const y = Math.random() * 70;
-    btn.style.left = x + '%';
-    btn.style.top = y + 'px';
+  function sayYes() {
+    document.getElementById('main').style.display = 'none';
+    document.getElementById('result').style.display = 'block';
   }
-  function yesClicked() {
-    document.body.innerHTML = `
-      <h1>[TULIS JAWABAN AKHIR KAMU DI SINI]</h1>
-      <p>[Tulis pesan penutup kamu di sini]</p>
-      <img src="https://picsum.photos/300" alt="foto">
-    `;
+  function moveNo() {
+    const btn = document.getElementById('noBtn');
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 200 - 100;
+    btn.style.transform = `translate(${x}px, ${y}px)`;
   }
 </script>
-
 </body>
-  </html>
+</html>
