@@ -16,6 +16,8 @@ button { padding: 12px 28px; font-size: 18px; border: none; border-radius: 50px;
 #result { display: none; }
 .flower { position: fixed; top: -30px; font-size: 22px; z-index: 1; animation: fall linear infinite; opacity: 0.8; }
 @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+.btn-row { display: flex; justify-content: center; align-items: center; gap: 22px; margin-top: 15px; }
+.btn-lagu { background: #1e3a8a !important; color: white !important; font-size: 16px !important; padding: 12px 16px !important; }
 </style>
 </head>
 <body>
@@ -25,18 +27,22 @@ button { padding: 12px 28px; font-size: 18px; border: none; border-radius: 50px;
   <h1>for my sunshine</h1>
   <div class="note">can i be ur valentine?<br><br>say yes pleasee :(</div>
   <br>
-  <button id="yes" onclick="sayYes()">Ya</button>
-  <button id="no" onmouseover="move()" onclick="move()">Tidak</button>
+  <div class="btn-row">
+    <button id="yes" onclick="sayYes()">Ya</button>
+    <button class="btn-lagu" onclick="document.getElementById('musik').play()">▶</button>
+    <button id="no" onmouseover="move()" onclick="move()">Tidak</button>
+  </div>
 </div>
 
 <div class="card" id="result">
   <img src="IMG-20261204-WA0015.jpg">
   <h1>YES, THANK U BABY.</h1>
   <p>I LOVE U SO FCKING MUCH, PRETTY.</p>
+  <button class="btn-lagu" onclick="document.getElementById('musik').play()">▶ Putar Lagu</button>
 </div>
 
 <audio id="musik" loop>
-  <source src="Oasis - Wonderwall (Official Video)(MP3_320K).mp3" type="audio/mpeg">
+  <source src="" type="audio/mpeg">
 </audio>
 
 <script>
@@ -49,6 +55,7 @@ function move() {
   var b = document.getElementById('no');
   b.style.left = Math.random() * 70 + 'vw';
   b.style.top = Math.random() * 70 + 'vh';
+  b.style.position = 'fixed';
 }
 const flowers = ['🌸','🌷','💙','🌼'];
 for(let i=0;i<15;i++){
@@ -66,4 +73,4 @@ document.addEventListener('click', function() {
 </script>
 
 </body>
-  </html>
+                                                                 </html>
