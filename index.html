@@ -2,11 +2,11 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For You 💙</title>
+<title>For You</title>
 <style>
 body {
   margin: 0;
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -14,14 +14,18 @@ body {
   font-family: Arial, sans-serif;
   background: linear-gradient(180deg, #ffffff, #dbeafe, #93c5fd);
   color: #1e3a8a;
-  overflow: hidden;
+  overflow-x: hidden;
 }
 .card {
-  background: rgba(255,255,255,0.85);
+  background: rgba(255,255,255,0.92);
   padding: 25px;
   border-radius: 25px;
-  box-shadow: 0 10px 30px rgba(37,99,235,0.2);
+  box-shadow: 0 10px 30px rgba(37,99,235,0.25);
   max-width: 90%;
+  width: 360px;
+  margin: 20px;
+  position: relative;
+  z-index: 2;
 }
 img {
   width: 100%;
@@ -30,8 +34,20 @@ img {
   border: 4px solid white;
   box-shadow: 0 5px 15px rgba(0,0,0,0.15);
 }
-h1 { font-size: 28px; margin: 15px 0 5px 0; }
-p { color: #3b82f6; margin-top: 0; }
+h1 { font-size: 24px; margin: 15px 0 5px 0; }
+p { color: #3b82f6; }
+.note {
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  border-radius: 15px;
+  padding: 18px;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #1e3a8a;
+  margin: 15px 0;
+  min-height: 120px;
+}
 button {
   padding: 12px 28px;
   font-size: 18px;
@@ -43,23 +59,38 @@ button {
 #yes { background: #2563eb; color: white; }
 #no { background: white; color: #2563eb; border: 2px solid #2563eb; position: absolute; }
 #result { display: none; }
+.flower {
+  position: fixed;
+  top: -30px;
+  font-size: 22px;
+  z-index: 1;
+  animation: fall linear infinite;
+  opacity: 0.8;
+}
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
 </style>
 </head>
 <body>
 
 <div class="card" id="main">
   <img src="IMG-20261204-WA0015.jpg">
-  <h1>Can I be your valentine? 💙</h1>
-  <p>Please say yes, pleaseee...</p>
+  <h1>Untuk Kamu</h1>
+  <div class="note">
+    [ can i be ur valentine? ]
+    <br><br>
+    [ say yes please :( ]
+  </div>
   <br>
-  <button id="yes" onclick="sayYes()">YES</button>
-  <button id="no" onmouseover="move()" onclick="move()">NO</button>
+  <button id="yes" onclick="sayYes()">Ya</button>
+  <button id="no" onmouseover="move()" onclick="move()">Tidak</button>
 </div>
 
 <div class="card" id="result">
   <img src="IMG-20261204-WA0015.jpg">
-  <h1>He said YES! 💙🤍</h1>
-  <p>YAYYY! Best day ever!</p>
+  <h1>YES, THANK U BABY.</h1>
+  <p>I LOVE U SO FCKING MUCH,PRETTY.</p>
 </div>
 
 <script>
@@ -69,8 +100,18 @@ function sayYes() {
 }
 function move() {
   var b = document.getElementById('no');
-  b.style.left = Math.random() * 80 + 'vw';
-  b.style.top = Math.random() * 80 + 'vh';
+  b.style.left = Math.random() * 70 + 'vw';
+  b.style.top = Math.random() * 70 + 'vh';
+}
+const flowers = ['🌸','🌷','💙','🌼'];
+for(let i=0;i<15;i++){
+  let f = document.createElement('div');
+  f.className = 'flower';
+  f.innerHTML = flowers[Math.floor(Math.random()*flowers.length)];
+  f.style.left = Math.random()*100 + 'vw';
+  f.style.animationDuration = (Math.random()*3+3) + 's';
+  f.style.animationDelay = (Math.random()*3) + 's';
+  document.body.appendChild(f);
 }
 </script>
 </body>
