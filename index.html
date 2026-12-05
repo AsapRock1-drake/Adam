@@ -12,7 +12,7 @@ p { color: #3b82f6; }
 .note { background: #eff6ff; border: 1px solid #dbeafe; border-radius: 15px; padding: 18px; text-align: left; font-size: 15px; line-height: 1.7; color: #1e3a8a; margin: 15px 0; min-height: 120px; }
 button { padding: 12px 28px; font-size: 18px; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; }
 #yes { background: #2563eb; color: white; }
-#no { background: white; color: #2563eb; border: 2px solid #2563eb; position: absolute; }
+#no { background: white; color: #2563eb; border: 2px solid #2563eb; transition: transform 0.2s; position: relative; z-index: 10; }
 #result { display: none; }
 .flower { position: fixed; top: -30px; font-size: 22px; z-index: 1; animation: fall linear infinite; opacity: 0.8; }
 @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
@@ -30,7 +30,7 @@ button { padding: 12px 28px; font-size: 18px; border: none; border-radius: 50px;
   <div class="btn-row">
     <button id="yes" onclick="sayYes()">Ya</button>
     <button class="btn-lagu" onclick="document.getElementById('musik').play()">▶</button>
-    <button id="no" onmouseover="move()" onclick="move()">Tidak</button>
+    <button id="no" onmouseover="move()" ontouchstart="move()" onclick="move()">Tidak</button>
   </div>
 </div>
 
@@ -53,9 +53,9 @@ function sayYes() {
 }
 function move() {
   var b = document.getElementById('no');
-  b.style.left = Math.random() * 70 + 'vw';
-  b.style.top = Math.random() * 70 + 'vh';
-  b.style.position = 'fixed';
+  var x = Math.floor(Math.random() * 160 - 80);
+  var y = Math.floor(Math.random() * 120 - 60);
+  b.style.transform = 'translate(' + x + 'px,' + y + 'px)';
 }
 const flowers = ['🌸','🌷','💙','🌼'];
 for(let i=0;i<15;i++){
@@ -73,4 +73,4 @@ document.addEventListener('click', function() {
 </script>
 
 </body>
-                                                                 </html>
+</html>
